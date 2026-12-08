@@ -14,7 +14,7 @@
 :root{--bg:#07101c;--panel:#0d1725;--panel2:#101c2c;--line:#233149;--text:#eef4ff;--muted:#94a3b8;--dim:#61708a;--blue:#2f91ff;--red:#ff4d5f;--orange:#f59e0b;--green:#4ade80;--purple:#bd5cff;--yellow:#fbbf24}
 *{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at top left,#10243e 0,#07101c 38%,#050a12 100%);color:var(--text);font-family:'IBM Plex Sans',Arial,sans-serif}.wrap{padding:18px;width:100%;max-width:none;margin:0}.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:22px}.brand{display:flex;gap:14px;align-items:center}.logo{width:56px;height:56px;border-radius:12px;background:linear-gradient(135deg,#2278ff,#0b53c8);display:grid;place-items:center;box-shadow:0 0 30px rgba(47,145,255,.25)}.logo svg{width:30px;fill:white}h1{font-size:22px;margin:0 0 6px;font-weight:700;letter-spacing:.02em}.sub{color:#a7b4c9;font-size:15px}.actions{display:flex;gap:14px;align-items:center}.timebox,.uploadBtn{background:rgba(15,27,43,.88);border:1px solid var(--line);border-radius:10px;padding:12px 18px;color:var(--text);box-shadow:0 8px 28px rgba(0,0,0,.18)}.timebox{font-size:13px}.timebox b{display:block;font-size:15px;margin-top:2px}.uploadBtn{cursor:pointer;font-weight:700}.uploadBtn input{display:none}.grid{display:grid;grid-template-columns:270px 1fr;gap:16px}.side{display:grid;gap:14px}.kpi{background:linear-gradient(135deg,rgba(16,30,48,.97),rgba(13,22,35,.97));border:1px solid var(--line);border-radius:10px;padding:16px 20px;min-height:124px;position:relative;overflow:hidden}.kpi:after{content:"";position:absolute;right:18px;top:22px;width:58px;height:58px;border-radius:50%;opacity:.13;background:currentColor}.kpi .label{font-weight:700;font-size:13px;text-transform:uppercase;color:currentColor}.kpi .num{font:700 32px 'IBM Plex Mono';margin:8px 0}.kpi .small{display:flex;gap:16px;color:#c9d4e6;font-size:14px}.total{color:var(--blue)}.critical{color:var(--red)}.warning{color:var(--orange)}.soon{color:var(--blue)}.ok{color:var(--green)}.expired{color:var(--purple)}.main{display:grid;gap:16px}.chartgrid{display:grid;grid-template-columns:1.15fr 1fr;gap:16px}.card{background:linear-gradient(160deg,rgba(14,27,43,.96),rgba(9,18,30,.96));border:1px solid var(--line);border-radius:11px;padding:20px;box-shadow:inset 0 1px 0 rgba(255,255,255,.03),0 10px 30px rgba(0,0,0,.18)}.title{font-weight:700;text-transform:uppercase;font-size:15px;margin-bottom:18px}.cardTop{display:flex;justify-content:space-between;gap:12px;align-items:center;margin-bottom:18px}.cardTop .title{margin:0}.miniSelect{background:#0a1422;border:1px solid var(--line);border-radius:8px;color:var(--text);padding:8px 10px;min-width:150px}.chartArea{height:330px;position:relative}.chartFlex{display:grid;grid-template-columns:1fr 330px;gap:20px;align-items:center}.statusTable{width:100%;border-collapse:collapse;font-size:14px}.statusTable th{color:#b5c2d8;font-size:12px;text-align:left;border-bottom:1px solid var(--line);padding:10px}.statusTable td{border-bottom:1px solid rgba(255,255,255,.06);padding:12px 10px}.dot{width:12px;height:12px;border-radius:3px;display:inline-block;margin-right:8px}.twocol{display:grid;grid-template-columns:.55fr 1.05fr 1.55fr;gap:16px}.tableCard{padding:0;overflow:hidden}.tableHead{display:flex;justify-content:space-between;align-items:center;padding:18px 20px}.filters{display:flex;gap:10px}.filters input,.filters select{background:#0a1422;border:1px solid var(--line);border-radius:8px;color:var(--text);padding:10px 12px}table.data{width:100%;border-collapse:collapse;font-size:13px}table.data th{background:rgba(255,255,255,.06);color:#d8e2f1;text-align:left;padding:12px 16px;text-transform:uppercase;font-size:12px}table.data td{padding:12px 16px;border-top:1px solid rgba(255,255,255,.06)}.right{text-align:right}.center{text-align:center}.badge{display:inline-block;border-radius:6px;padding:5px 10px;font-weight:700;font-size:12px}.badge.critical{background:#e83f55;color:white}.badge.warning{background:#9a6507;color:#fff}.badge.soon{background:#0b5fb8;color:#fff}.badge.ok{background:#0b7d43;color:#fff}.badge.expired{background:#7d2ac8;color:#fff}.pager{display:flex;gap:10px;align-items:center;justify-content:flex-end;padding:14px 20px;color:#b8c6db}.pagebtn{background:#0a1422;border:1px solid var(--line);border-radius:7px;color:#cde0ff;padding:7px 10px;cursor:pointer}.pagebtn.active{background:#0b4fa4;color:white}.note{color:#8fa3c2;font-size:12px;margin-top:8px}@media(max-width:1200px){.grid,.chartgrid,.twocol,.chartFlex{grid-template-columns:1fr}.side{grid-template-columns:repeat(2,1fr)}}@media(max-width:700px){.top,.actions{display:block}.grid{display:block}.side{grid-template-columns:1fr;margin-bottom:16px}.tableCard{overflow:auto}.wrap{padding:12px}}
 .statusTable tbody tr[data-status]{cursor:pointer}.statusTable tbody tr[data-status]:hover{background:rgba(47,145,255,.12)}canvas{cursor:pointer}
-.historyPanel{display:grid;grid-template-columns:340px 1fr;gap:18px;align-items:stretch}.historyInfo{background:rgba(255,255,255,.035);border:1px solid rgba(255,255,255,.08);border-radius:10px;padding:14px}.historyInfo .muted{color:#94a3b8;font-size:13px;line-height:1.45}.historyInfo .chem{font-size:18px;font-weight:800;margin:8px 0 4px}.historyInfo .code{font-family:'IBM Plex Mono';color:#cfe3ff;font-size:13px}.historyStats{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}.historyStat{border:1px solid rgba(255,255,255,.08);border-radius:8px;padding:10px;background:rgba(0,0,0,.16)}.historyStat b{display:block;font:700 18px 'IBM Plex Mono';margin-top:4px}.data tbody tr{cursor:pointer}.data tbody tr:hover{background:rgba(47,145,255,.10)}.data tbody tr.selected{background:rgba(47,145,255,.18)}
+.historyPanel{display:grid;grid-template-columns:340px 1fr;gap:18px;align-items:stretch}.historyInfo{background:rgba(255,255,255,.035);border:1px solid rgba(255,255,255,.08);border-radius:10px;padding:14px}.historyInfo .muted{color:#94a3b8;font-size:13px;line-height:1.45}.historyInfo .chem{font-size:18px;font-weight:800;margin:8px 0 4px}.historyInfo .code{font-family:'IBM Plex Mono';color:#cfe3ff;font-size:13px}.historyStats{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}.historyStat{border:1px solid rgba(255,255,255,.08);border-radius:8px;padding:10px;background:rgba(0,0,0,.16)}.historyStat b{display:block;font:700 18px 'IBM Plex Mono';margin-top:4px}.historyStat.full{grid-column:1 / -1}.historyStat .subStat{display:block;color:#94a3b8;font-size:11px;margin-top:4px}.data tbody tr{cursor:pointer}.data tbody tr:hover{background:rgba(47,145,255,.10)}.data tbody tr.selected{background:rgba(47,145,255,.18)}
 
 .materialInfo{margin-top:12px;border:1px solid rgba(47,145,255,.24);background:linear-gradient(145deg,rgba(47,145,255,.10),rgba(255,255,255,.035));border-radius:10px;padding:12px}
 .materialInfo.empty{border-color:rgba(255,255,255,.08);background:rgba(255,255,255,.025)}
@@ -53,7 +53,7 @@
 </div>
 <div id="dailyChangeList" class="changeList"></div>
 <div class="note" id="dailyChangeNote">Select one date. The dashboard compares it with the previous date in DATA sheet.</div>
-</section><section class="card"><div class="title">FT Quantity</div><div class="chartArea"><canvas id="daysChart"></canvas></div></section></div><section class="card" id="historySection"><div class="title">Quantity Change Over Time</div><div class="historyPanel"><div class="historyInfo"><div class="muted">Click a chemical in the table below to view quantity history.</div><div class="chem" id="historyName">No chemical selected</div><div class="code" id="historyCode">—</div><div class="historyStats"><div class="historyStat">Data Points<b id="historyCount">0</b></div><div class="historyStat">Latest Quantity<b id="historyLatest">0</b></div></div><div id="materialExtraPanel" class="materialInfo empty"><div class="materialInfoTitle">Chemical Information</div><div class="muted">Click a chemical/FT code in the table to view packaging specifications and applicable leather type.</div></div></div><div class="chartArea"><canvas id="historyChart"></canvas></div></div></section><section class="card tableCard"><div class="tableHead"><div class="title" style="margin:0"><span id="listTitle">All Chemical List</span></div><div class="filters"><input id="search" placeholder="Search code, name, lot..." oninput="handleSearchInput()"><select id="statusFilter" onchange="page=1;renderTable()"><option value="">All Statuses</option><option value="expired">Expired</option><option value="critical">Critical</option><option value="warning">Warning</option><option value="soon">Soon</option><option value="ok">OK</option></select><select id="departmentFilter" onchange="page=1;renderTable()"><option value="">All Departments</option><option value="Production">Production</option><option value="WWTP">WWTP</option><option value="FT">FT</option></select><select id="locationFilter" onchange="page=1;renderTable()"><option value="">All Locations</option></select></div></div><table class="data"><thead><tr><th>STT</th><th>Item Number</th><th>Description</th><th>Lot Number</th><th>Location</th><th>Department</th><th class="right">Quantity On Hand</th><th>UM</th><th>Expiration Date</th><th class="center">Days Left</th><th>Status</th></tr></thead><tbody id="tbody"></tbody></table><div class="pager"><span id="pageInfo"></span><button class="pagebtn" onclick="prevPage()">‹</button><span id="pages"></span><button class="pagebtn" onclick="nextPage()">›</button></div></section></main></div></div>
+</section><section class="card"><div class="title">FT Quantity</div><div class="chartArea"><canvas id="daysChart"></canvas></div></section></div><section class="card" id="historySection"><div class="title">Quantity Change Over Time</div><div class="historyPanel"><div class="historyInfo"><div class="muted">Click a chemical in the table below to view quantity history.</div><div class="chem" id="historyName">No chemical selected</div><div class="code" id="historyCode">—</div><div class="historyStats"><div class="historyStat">Data Points<b id="historyCount">0</b></div><div class="historyStat">Latest Quantity<b id="historyLatest">0</b></div><div class="historyStat full">Avg Usage / Month<b id="historyMonthlyAvg">—</b><span class="subStat" id="historyMonthlyMeta">Based on decreases in DATA</span></div></div><div id="materialExtraPanel" class="materialInfo empty"><div class="materialInfoTitle">Chemical Information</div><div class="muted">Click a chemical/FT code in the table to view packaging specifications and applicable leather type.</div></div></div><div class="chartArea"><canvas id="historyChart"></canvas></div></div></section><section class="card tableCard"><div class="tableHead"><div class="title" style="margin:0"><span id="listTitle">All Chemical List</span></div><div class="filters"><input id="search" placeholder="Search code, name, lot..." oninput="handleSearchInput()"><select id="statusFilter" onchange="page=1;renderTable()"><option value="">All Statuses</option><option value="expired">Expired</option><option value="critical">Critical</option><option value="warning">Warning</option><option value="soon">Soon</option><option value="ok">OK</option></select><select id="departmentFilter" onchange="page=1;renderTable()"><option value="">All Departments</option><option value="Production">Production</option><option value="WWTP">WWTP</option><option value="FT">FT</option></select><select id="locationFilter" onchange="page=1;renderTable()"><option value="">All Locations</option></select></div></div><table class="data"><thead><tr><th>STT</th><th>Item Number</th><th>Description</th><th>Lot Number</th><th>Location</th><th>Department</th><th class="right">Quantity On Hand</th><th>UM</th><th>Expiration Date</th><th class="center">Days Left</th><th>Status</th></tr></thead><tbody id="tbody"></tbody></table><div class="pager"><span id="pageInfo"></span><button class="pagebtn" onclick="prevPage()">‹</button><span id="pages"></span><button class="pagebtn" onclick="nextPage()">›</button></div></section></main></div></div>
 <script>
 // CLEAN VERSION: no default embedded data, no LocalStorage, no upload/delete logic.
 // Current inventory: Google Sheet tab "Inventory by LB". Expiration Date is column N (index 13), read as TEXT in exact format YYYY-MM-DD.
@@ -581,6 +581,90 @@ function selectChemical(id,name){
   renderTable();
 }
 
+function parseHistoryDateMs(label, yearRef){
+  let s = String(label ?? '').replace(/\u00a0/g,' ').replace(/\s+/g,' ').trim();
+  if(!s) return null;
+  const yr = yearRef || new Date().getFullYear();
+
+  // Yearless DD/MM or D-M
+  let dm = s.match(/^(\d{1,2})[\/\.\-](\d{1,2})$/);
+  if(dm){
+    const d = Number(dm[1]), m = Number(dm[2]);
+    if(validDateParts(yr, m, d)) return Date.UTC(yr, m - 1, d);
+  }
+
+  // Yearless text month like 18-May or 8 Dec
+  const months = {jan:1,feb:2,mar:3,apr:4,may:5,jun:6,jul:7,aug:8,sep:9,oct:10,nov:11,dec:12};
+  let m0 = s.match(/^(\d{1,2})[-\s]([A-Za-z]{3,})$/);
+  if(m0){
+    const d = Number(m0[1]), m = months[m0[2].slice(0,3).toLowerCase()];
+    if(validDateParts(yr, m, d)) return Date.UTC(yr, m - 1, d);
+  }
+
+  const iso = parseDate(s);
+  if(iso){
+    const [y, m, d] = iso.split('-').map(Number);
+    return Date.UTC(y, m - 1, d);
+  }
+
+  // Fallback for MM/DD/YYYY if DD/MM failed because second part > 12
+  let mdy = s.match(/^(\d{1,2})[\/\.\-](\d{1,2})[\/\.\-](\d{2}|\d{4})$/);
+  if(mdy){
+    let m = Number(mdy[1]), d = Number(mdy[2]), y = Number(mdy[3]);
+    if(y < 100) y += 2000;
+    if(validDateParts(y, m, d)) return Date.UTC(y, m - 1, d);
+  }
+  return null;
+}
+
+function calcMonthlyUsage(ser){
+  if(!Array.isArray(ser) || ser.length < 2) return null;
+
+  let totalUsed = 0;
+  for(let i = 1; i < ser.length; i++){
+    const diff = Number(ser[i].qty) - Number(ser[i - 1].qty);
+    if(diff < 0) totalUsed += Math.abs(diff);
+  }
+
+  // Resolve timestamps; handle year rollover if date labels omit the year
+  let currentYear = new Date().getFullYear();
+  let prevMs = null;
+  let firstMs = null;
+  let lastMs = null;
+  let allParsed = true;
+
+  for(let i = 0; i < ser.length; i++){
+    const lbl = String(ser[i].date ?? '').trim();
+    const hasYear = /\d{4}|^\d{1,2}[\/\.\-]\d{1,2}[\/\.\-]\d{2}$|^\d{1,2}[-\s][A-Za-z]{3,}[-\s]\d{2}$/.test(lbl);
+    let ms = parseHistoryDateMs(lbl, currentYear);
+    if(ms === null){ allParsed = false; break; }
+    if(!hasYear && prevMs !== null && ms < prevMs){
+      currentYear += 1;
+      ms = parseHistoryDateMs(lbl, currentYear);
+    }
+    if(firstMs === null) firstMs = ms;
+    lastMs = ms;
+    prevMs = ms;
+  }
+
+  let spanDays = 0;
+  let estimated = false;
+  if(allParsed && firstMs !== null && lastMs !== null && lastMs > firstMs){
+    spanDays = Math.round((lastMs - firstMs) / 86400000);
+  }else if(!allParsed){
+    spanDays = ser.length - 1;
+    estimated = true;
+  }
+  if(spanDays <= 0) return null;
+
+  return {
+    totalUsed: Number(totalUsed.toFixed(3)),
+    spanDays,
+    monthlyAvg: Number(((totalUsed / spanDays) * 30).toFixed(2)),
+    estimated
+  };
+}
+
 function renderHistoryChart(){
   let key = selectedHistoryKey;
   if(!key){
@@ -595,6 +679,16 @@ function renderHistoryChart(){
   $('historyCode').textContent = h ? `${h.id}${h.dept?' · '+h.dept:''}${h.type?' · '+h.type:''}` : '—';
   $('historyCount').textContent = ser.length;
   $('historyLatest').textContent = ser.length ? fmt(ser[ser.length-1].qty) : '0';
+  const usage = calcMonthlyUsage(ser);
+  const unitLabel = (h && h.type) ? h.type : 'KG';
+  if($('historyMonthlyAvg')){
+    $('historyMonthlyAvg').textContent = usage ? (fmt(usage.monthlyAvg) + ' ' + unitLabel) : '—';
+  }
+  if($('historyMonthlyMeta')){
+    $('historyMonthlyMeta').textContent = usage
+      ? `Total decrease: ${fmt(usage.totalUsed)} ${unitLabel} / ${usage.spanDays} days${usage.estimated ? ' (est.)' : ''}`
+      : 'Not enough DATA history';
+  }
   makeChart('historyChart','line',{
     labels: ser.map(p=>p.date),
     datasets: [{
