@@ -49,7 +49,6 @@
 .forecastBadge.warning{background:rgba(245,158,11,.18);color:#fbbf24;border:1px solid rgba(245,158,11,.45)}
 .forecastBadge.ok{background:rgba(74,222,128,.15);color:#4ade80;border:1px solid rgba(74,222,128,.4)}
 .forecastBadge.negative{background:rgba(189,92,255,.2);color:#d69eff;border:1px solid rgba(189,92,255,.45)}
-.forecastBadge.out{background:#e83f55;color:#fff;border:1px solid #ff6b7a}
 .forecastBadge.idle{background:rgba(148,163,184,.14);color:#94a3b8;border:1px solid rgba(148,163,184,.3)}
 .forecastSummary{display:flex;flex-wrap:wrap;gap:10px;padding:0 20px 14px}
 .forecastPill{display:flex;align-items:center;gap:8px;background:rgba(0,0,0,.18);border:1px solid rgba(255,255,255,.08);border-radius:8px;padding:8px 12px;font-size:12px;color:#cbd5e1;cursor:pointer}
@@ -72,7 +71,7 @@
 </div>
 <div id="dailyChangeList" class="changeList"></div>
 <div class="note" id="dailyChangeNote">Select one date. The dashboard compares it with the previous date in DATA sheet.</div>
-</section><section class="card"><div class="title">FT Quantity</div><div class="chartArea"><canvas id="daysChart"></canvas></div></section></div><section class="card" id="historySection"><div class="cardTop"><div class="title">Quantity Change Over Time &amp; Stockout Forecast</div><select id="forecastWindow" class="miniSelect" onchange="onForecastWindowChange()"><option value="0">All History</option><option value="60">Last 60 Days</option><option value="30">Last 30 Days</option></select></div><div class="historyPanel"><div class="historyInfo"><div class="muted">Click a chemical in the table below to view quantity history.</div><div class="chem" id="historyName">No chemical selected</div><div class="code" id="historyCode">—</div><div class="historyStats"><div class="historyStat">Data Points<b id="historyCount">0</b></div><div class="historyStat">Latest Quantity<b id="historyLatest">0</b></div><div class="historyStat full">Avg Usage / Month<b id="historyMonthlyAvg">—</b><span class="subStat" id="historyMonthlyMeta">Based on decreases in DATA</span></div><div class="historyStat full">Stockout Forecast (DoS)<div class="dosRow"><b id="historyDos">—</b><span id="historyDosBadge" class="forecastBadge idle">No Data</span></div><span class="subStat" id="historyDosMeta">Latest Qty / Avg Daily Decrease</span></div></div><div id="materialExtraPanel" class="materialInfo empty"><div class="materialInfoTitle">Chemical Information</div><div class="muted">Click a chemical/FT code in the table to view packaging specifications and applicable leather type.</div></div></div><div class="chartArea"><canvas id="historyChart"></canvas></div></div></section><section class="card tableCard" id="forecastSection"><div class="tableHead"><div class="title" style="margin:0"><span id="forecastTitle">Stockout Forecast (Days of Supply)</span></div><div class="filters"><input id="forecastSearch" placeholder="Search code, name..." oninput="renderForecastTable()"><select id="forecastStatusFilter" onchange="renderForecastTable()"><option value="alerts">Needs Attention (≤ 30d / Out / Neg)</option><option value="all">All Chemicals</option><option value="critical">Reorder (≤ 14 days)</option><option value="warning">Watch (15 - 30 days)</option><option value="ok">Safe (&gt; 30 days)</option><option value="issue">Negative / Out of Stock</option><option value="idle">No Usage / Idle</option></select><select id="forecastDeptFilter" onchange="renderForecastTable()"><option value="">All Departments</option><option value="Production">Production</option><option value="WWTP">WWTP</option></select></div></div><div class="forecastSummary" id="forecastSummary"></div><div class="forecastTableWrap"><table class="data"><thead><tr><th class="center">STT</th><th>Item Number</th><th>Description</th><th>Department</th><th class="right">Latest Qty</th><th class="right">Avg / Day</th><th class="right">Avg / Month</th><th class="center">Days of Supply</th><th class="center">Est. Stockout Date</th><th>Forecast Status</th></tr></thead><tbody id="forecastTbody"></tbody></table></div><div class="note forecastFoot" id="forecastNote">Formula: Only daily decreases (ΔQty &lt; 0) are counted; restock days (ΔQty &gt; 0), empty holiday cells, and FT items (starting with &quot;FT&quot;) are excluded. Days of Supply = Latest Qty ÷ Avg Daily Usage. Click a row to inspect trajectory.</div></section><section class="card tableCard"><div class="tableHead"><div class="title" style="margin:0"><span id="listTitle">All Chemical List</span></div><div class="filters"><input id="search" placeholder="Search code, name, lot..." oninput="handleSearchInput()"><select id="statusFilter" onchange="page=1;renderTable()"><option value="">All Statuses</option><option value="expired">Expired</option><option value="critical">Critical</option><option value="warning">Warning</option><option value="soon">Soon</option><option value="ok">OK</option></select><select id="departmentFilter" onchange="page=1;renderTable()"><option value="">All Departments</option><option value="Production">Production</option><option value="WWTP">WWTP</option><option value="FT">FT</option></select><select id="locationFilter" onchange="page=1;renderTable()"><option value="">All Locations</option></select></div></div><table class="data"><thead><tr><th>STT</th><th>Item Number</th><th>Description</th><th>Lot Number</th><th>Location</th><th>Department</th><th class="right">Quantity On Hand</th><th>UM</th><th>Expiration Date</th><th class="center">Days Left</th><th>Status</th></tr></thead><tbody id="tbody"></tbody></table><div class="pager"><span id="pageInfo"></span><button class="pagebtn" onclick="prevPage()">‹</button><span id="pages"></span><button class="pagebtn" onclick="nextPage()">›</button></div></section></main></div></div>
+</section><section class="card"><div class="title">FT Quantity</div><div class="chartArea"><canvas id="daysChart"></canvas></div></section></div><section class="card" id="historySection"><div class="cardTop"><div class="title">Quantity Change Over Time &amp; Stockout Forecast</div><select id="forecastWindow" class="miniSelect" onchange="onForecastWindowChange()"><option value="0">All History</option><option value="60">Last 60 Days</option><option value="30">Last 30 Days</option></select></div><div class="historyPanel"><div class="historyInfo"><div class="muted">Click a chemical in the table below to view quantity history.</div><div class="chem" id="historyName">No chemical selected</div><div class="code" id="historyCode">—</div><div class="historyStats"><div class="historyStat">Data Points<b id="historyCount">0</b></div><div class="historyStat">Latest Quantity<b id="historyLatest">0</b></div><div class="historyStat full">Avg Usage / Month<b id="historyMonthlyAvg">—</b><span class="subStat" id="historyMonthlyMeta">Based on decreases in DATA</span></div><div class="historyStat full">Stockout Forecast (DoS)<div class="dosRow"><b id="historyDos">—</b><span id="historyDosBadge" class="forecastBadge idle">No Data</span></div><span class="subStat" id="historyDosMeta">Latest Qty / Avg Daily Decrease</span></div></div><div id="materialExtraPanel" class="materialInfo empty"><div class="materialInfoTitle">Chemical Information</div><div class="muted">Click a chemical/FT code in the table to view packaging specifications and applicable leather type.</div></div></div><div class="chartArea"><canvas id="historyChart"></canvas></div></div></section><section class="card tableCard" id="forecastSection"><div class="tableHead"><div class="title" style="margin:0"><span id="forecastTitle">Stockout Forecast (Days of Supply)</span></div><div class="filters"><input id="forecastSearch" placeholder="Search code, name..." oninput="renderForecastTable()"><select id="forecastStatusFilter" onchange="renderForecastTable()"><option value="alerts">Needs Attention (≤ 30d / Neg)</option><option value="all">All Chemicals</option><option value="critical">Reorder (≤ 14 days)</option><option value="warning">Watch (15 - 30 days)</option><option value="ok">Safe (&gt; 30 days)</option><option value="negative">Negative Stock</option><option value="idle">No Usage / Idle</option></select></div></div><div class="forecastSummary" id="forecastSummary"></div><div class="forecastTableWrap"><table class="data"><thead><tr><th class="center">STT</th><th>Item Number</th><th>Description</th><th>Department</th><th class="right">Latest Qty</th><th class="right">Avg / Day</th><th class="right">Avg / Month</th><th class="center">Days of Supply</th><th class="center">Est. Stockout Date</th><th>Forecast Status</th></tr></thead><tbody id="forecastTbody"></tbody></table></div><div class="note forecastFoot" id="forecastNote">Formula: Only daily decreases (ΔQty &lt; 0) are counted; restock days (ΔQty &gt; 0), empty holiday cells, 0-stock items, FT items, and WWTP items are excluded. Days of Supply = Latest Qty ÷ Avg Daily Usage. Click a row to inspect trajectory.</div></section><section class="card tableCard"><div class="tableHead"><div class="title" style="margin:0"><span id="listTitle">All Chemical List</span></div><div class="filters"><input id="search" placeholder="Search code, name, lot..." oninput="handleSearchInput()"><select id="statusFilter" onchange="page=1;renderTable()"><option value="">All Statuses</option><option value="expired">Expired</option><option value="critical">Critical</option><option value="warning">Warning</option><option value="soon">Soon</option><option value="ok">OK</option></select><select id="departmentFilter" onchange="page=1;renderTable()"><option value="">All Departments</option><option value="Production">Production</option><option value="WWTP">WWTP</option><option value="FT">FT</option></select><select id="locationFilter" onchange="page=1;renderTable()"><option value="">All Locations</option></select></div></div><table class="data"><thead><tr><th>STT</th><th>Item Number</th><th>Description</th><th>Lot Number</th><th>Location</th><th>Department</th><th class="right">Quantity On Hand</th><th>UM</th><th>Expiration Date</th><th class="center">Days Left</th><th>Status</th></tr></thead><tbody id="tbody"></tbody></table><div class="pager"><span id="pageInfo"></span><button class="pagebtn" onclick="prevPage()">‹</button><span id="pages"></span><button class="pagebtn" onclick="nextPage()">›</button></div></section></main></div></div>
 <script>
 // CLEAN VERSION: no default embedded data, no LocalStorage, no upload/delete logic.
 // Current inventory: Google Sheet tab "Inventory by LB". Expiration Date is column N (index 13), read as TEXT in exact format YYYY-MM-DD.
@@ -694,6 +693,10 @@ function isFtItem(id){
   return String(id || '').trim().toUpperCase().startsWith('FT');
 }
 
+function isWwtpItem(id, dept){
+  return departmentForId(id) === 'WWTP' || String(dept || '').trim().toUpperCase() === 'WWTP';
+}
+
 function getForecastWindowDays(){
   const el = $('forecastWindow');
   return el ? Number(el.value || 0) : 0;
@@ -790,14 +793,11 @@ function calcStockForecast(ser, windowDays){
   let stockoutDate = '—';
   const projection = [];
 
+  if(latestQty === 0) return null;
+
   if(latestQty < 0){
     statusKey = 'negative';
     statusLabel = 'Negative Stock';
-  }else if(latestQty === 0){
-    statusKey = 'out';
-    statusLabel = 'Out of Stock';
-    dos = 0;
-    stockoutDate = lastMs !== null ? formatUtcIso(lastMs) : String(lastPoint.date || '—');
   }else if(dailyRate > 0){
     dos = latestQty / dailyRate;
     const baseMs = lastMs !== null ? lastMs : Date.UTC(today().getFullYear(), today().getMonth(), today().getDate());
@@ -861,11 +861,10 @@ function renderForecastTable(){
 
   const windowDays = getForecastWindowDays();
   const statusFilter = $('forecastStatusFilter') ? $('forecastStatusFilter').value : 'alerts';
-  const deptFilter = $('forecastDeptFilter') ? $('forecastDeptFilter').value : '';
   const q = $('forecastSearch') ? safeText($('forecastSearch').value).trim().toLowerCase() : '';
 
   const allItems = Object.entries(qtyHistory).map(([key, h]) => {
-    if(!h || isFtItem(h.id)) return null;
+    if(!h || isFtItem(h.id) || isWwtpItem(h.id, h.dept)) return null;
     const fc = calcStockForecast(h.series, windowDays);
     if(!fc) return null;
     const dept = departmentForId(h.id);
@@ -879,17 +878,16 @@ function renderForecastTable(){
     };
   }).filter(Boolean);
 
-  const counts = {issue: 0, critical: 0, warning: 0, ok: 0, idle: 0};
+  const counts = {negative: 0, critical: 0, warning: 0, ok: 0, idle: 0};
   allItems.forEach(item => {
-    if(item.statusKey === 'negative' || item.statusKey === 'out') counts.issue++;
-    else if(counts[item.statusKey] !== undefined) counts[item.statusKey]++;
+    if(counts[item.statusKey] !== undefined) counts[item.statusKey]++;
   });
 
   if(summaryEl){
     const pills = [
       {val:'critical', label:'Reorder ≤ 14d', count:counts.critical, color:'#ff4d5f'},
       {val:'warning', label:'Watch 15-30d', count:counts.warning, color:'#f59e0b'},
-      {val:'issue', label:'Negative / Out', count:counts.issue, color:'#bd5cff'},
+      {val:'negative', label:'Negative Stock', count:counts.negative, color:'#bd5cff'},
       {val:'ok', label:'Safe > 30d', count:counts.ok, color:'#4ade80'},
       {val:'all', label:'All Tracked', count:allItems.length, color:'#2f91ff'}
     ];
@@ -900,13 +898,11 @@ function renderForecastTable(){
     ).join('');
   }
 
-  const orderRank = {negative: 0, out: 1, critical: 2, warning: 3, ok: 4, idle: 5};
+  const orderRank = {negative: 0, critical: 1, warning: 2, ok: 3, idle: 4};
   const list = allItems.filter(item => {
-    if(deptFilter && item.dept !== deptFilter) return false;
     if(q && !(item.id.toLowerCase().includes(q) || item.name.toLowerCase().includes(q) || item.dept.toLowerCase().includes(q))) return false;
     if(statusFilter === 'all') return true;
-    if(statusFilter === 'alerts') return ['negative','out','critical','warning'].includes(item.statusKey);
-    if(statusFilter === 'issue') return ['negative','out'].includes(item.statusKey);
+    if(statusFilter === 'alerts') return ['negative','critical','warning'].includes(item.statusKey);
     return item.statusKey === statusFilter;
   }).sort((a, b) => {
     const rDiff = orderRank[a.statusKey] - orderRank[b.statusKey];
@@ -983,7 +979,9 @@ function renderHistoryChart(){
 
   const windowDays = getForecastWindowDays();
   const isFt = h ? isFtItem(h.id) : false;
-  const fc = isFt ? null : calcStockForecast(ser, windowDays);
+  const isWwtp = h ? isWwtpItem(h.id, h.dept) : false;
+  const latestQtyVal = ser.length ? Number(ser[ser.length - 1].qty) : null;
+  const fc = (isFt || isWwtp) ? null : calcStockForecast(ser, windowDays);
   const usage = fc || calcMonthlyUsage(ser);
   const unitLabel = (h && h.type) ? h.type : 'KG';
 
@@ -1002,6 +1000,16 @@ function renderHistoryChart(){
       $('historyDosBadge').className = 'forecastBadge idle';
       $('historyDosBadge').textContent = 'Excluded (FT)';
       $('historyDosMeta').textContent = 'Stockout forecast is excluded for FT items';
+    }else if(isWwtp){
+      $('historyDos').textContent = '—';
+      $('historyDosBadge').className = 'forecastBadge idle';
+      $('historyDosBadge').textContent = 'Excluded (WWTP)';
+      $('historyDosMeta').textContent = 'Stockout forecast is excluded for WWTP items';
+    }else if(latestQtyVal === 0){
+      $('historyDos').textContent = '—';
+      $('historyDosBadge').className = 'forecastBadge idle';
+      $('historyDosBadge').textContent = 'Excluded (0 Qty)';
+      $('historyDosMeta').textContent = 'Stock is 0 — excluded from stockout forecast';
     }else if(!fc){
       $('historyDos').textContent = '—';
       $('historyDosBadge').className = 'forecastBadge idle';
@@ -1013,8 +1021,6 @@ function renderHistoryChart(){
       $('historyDosBadge').textContent = fc.statusLabel;
       if(fc.statusKey === 'negative'){
         $('historyDosMeta').textContent = 'Stock is negative — check inventory records';
-      }else if(fc.statusKey === 'out'){
-        $('historyDosMeta').textContent = 'Current stock is 0 — needs replenishment';
       }else if(fc.statusKey === 'idle'){
         $('historyDosMeta').textContent = `No decrease recorded in ${fc.spanDays || 0} days`;
       }else{
