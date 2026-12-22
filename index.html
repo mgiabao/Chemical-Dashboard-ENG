@@ -2,7 +2,11 @@
 <html lang="vi">
 <head>
 <meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+<meta name="apple-mobile-web-app-title" content="Chemical Dashboard" />
+<meta name="theme-color" content="#07101c" />
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
 <meta http-equiv="Pragma" content="no-cache" />
 <meta http-equiv="Expires" content="0" />
@@ -58,11 +62,159 @@
 .forecastTableWrap{max-height:340px;overflow:auto;border-top:1px solid rgba(255,255,255,.06)}
 .forecastTableWrap table.data thead th{position:sticky;top:0;background:#101d2f;z-index:2}
 .forecastFoot{padding:12px 20px;border-top:1px solid rgba(255,255,255,.06);margin-top:0}
+
+/* === Interactive KPI & Mobile Safari Support (Desktop untouched) === */
+html,body{overflow-x:clip;-webkit-text-size-adjust:100%}
+.kpi{cursor:pointer;transition:transform .12s ease,border-color .15s ease}
+.kpi:hover{border-color:rgba(47,145,255,.55)}
+.kpi:active{transform:scale(.98)}
+.mobileNav,.mobileCardList,.mobileTabHint{display:none}
+.mobileNavBadge{display:none;position:absolute;top:5px;right:calc(50% - 20px);min-width:17px;height:17px;padding:0 4px;border-radius:999px;background:#ff4d5f;color:#fff;font:700 10px/17px 'IBM Plex Mono';text-align:center}
+.mobileNavBadge.show{display:inline-block}
+
+@media(max-width:768px){
+  body{padding-top:env(safe-area-inset-top)}
+  .wrap{padding:12px 12px calc(86px + env(safe-area-inset-bottom));min-height:100dvh}
+  .top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px}
+  .brand{gap:10px;flex:1;min-width:0}
+  .logo{width:40px;height:40px;border-radius:10px;flex-shrink:0}
+  .logo svg{width:22px}
+  h1{font-size:16px;margin:0 0 2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .sub{font-size:12px;color:#8fa3c2}
+  .actions{display:flex;width:100%;align-items:center;justify-content:space-between;gap:8px}
+  .timebox{flex:1;min-width:0;padding:8px 12px;font-size:11px;border-radius:10px}
+  .timebox b{font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .uploadBtn{padding:10px 14px;min-height:42px;font-size:13px;white-space:nowrap;flex-shrink:0;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+
+  /* Tabbed mobile layout — zero clutter on iPhone */
+  .grid{display:flex;flex-direction:column;gap:12px}
+  .main{display:flex;flex-direction:column;gap:12px;min-width:0}
+  .chartgrid,.twocol{display:flex;flex-direction:column;gap:12px;min-width:0}
+  .side{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-bottom:0}
+  .kpi{min-height:0;padding:12px 13px;border-radius:11px;-webkit-tap-highlight-color:transparent}
+  .kpi:after{width:40px;height:40px;right:10px;top:12px}
+  .kpi .label{font-size:11px}
+  .kpi .num{font-size:24px;margin:4px 0}
+  .kpi .small{gap:8px;font-size:11px}
+
+  /* Show only active mobile tab sections */
+  [data-mtab]{display:none !important}
+  body[data-mobile-tab="overview"] [data-mtab="overview"]{display:block !important}
+  body[data-mobile-tab="overview"] aside.side[data-mtab="overview"]{display:grid !important}
+  body[data-mobile-tab="overview"] .chartgrid[data-mtab="overview"]{display:flex !important}
+  body[data-mobile-tab="forecast"] [data-mtab="forecast"]{display:block !important}
+  body[data-mobile-tab="history"] [data-mtab="history"]{display:block !important}
+  body[data-mobile-tab="list"] [data-mtab="list"]{display:block !important}
+  body[data-mobile-tab="forecast"] .twocol,
+  body[data-mobile-tab="list"] .twocol{display:none !important}
+  body[data-mobile-tab="history"] #historySection{order:1}
+  body[data-mobile-tab="history"] .twocol{order:2}
+
+  /* Cards, typography & charts tuned for 375–430px iPhone width */
+  .card{padding:14px;border-radius:12px;min-width:0}
+  .title{font-size:13px;margin-bottom:12px}
+  .cardTop{flex-wrap:wrap;gap:8px;margin-bottom:12px}
+  .cardTop .title{font-size:13px}
+  .chartArea{height:240px;min-width:0}
+  .chartFlex{grid-template-columns:1fr;gap:12px}
+  .twocol section:nth-child(2) .changeList{max-height:none}
+  .twocol section:nth-child(3) .chartArea{height:340px}
+  .statusTable{font-size:13px}
+  .statusTable td,.statusTable th{padding:9px 8px}
+
+  /* History & Material info on mobile */
+  .historyPanel{grid-template-columns:1fr;gap:12px}
+  .historyInfo{padding:12px}
+  .historyInfo .chem{font-size:16px}
+  .historyStat{padding:9px}
+  .historyStat b{font-size:16px}
+  .materialGrid{grid-template-columns:1fr 1fr;gap:8px}
+  .materialPill b{font-size:13px}
+  .changeItem .name{max-width:100%}
+  .changeDiff{font-size:13px;padding:5px 8px}
+
+  /* Prevent iOS Safari auto-zoom (16px) & full touch targets */
+  .miniSelect,.filters input,.filters select{font-size:16px !important;min-height:42px;border-radius:10px;padding:8px 12px;min-width:0;max-width:100%}
+  .miniSelect{width:100%}
+  .cardTop > div{width:100%}
+  .tableCard{overflow:visible}
+  .tableHead{flex-direction:column;align-items:stretch;gap:10px;padding:14px 12px 12px}
+  .filters{display:grid;grid-template-columns:1fr 1fr;gap:8px;width:100%}
+  .filters input{grid-column:1 / -1;width:100%}
+  #forecastSection .filters select{grid-column:1 / -1}
+  #locationFilter{grid-column:1 / -1}
+
+  /* Horizontal swipeable pill bar for Forecast summary */
+  .forecastSummary{flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;padding:0 12px 12px;gap:8px}
+  .forecastSummary::-webkit-scrollbar{display:none}
+  .forecastPill{flex:0 0 auto;min-height:38px;padding:7px 11px;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+
+  /* Swap wide desktop tables for clean native iOS mobile cards */
+  #forecastSection .forecastTableWrap,
+  #listSection table.data{display:none}
+  .mobileCardList{display:grid;gap:10px;padding:0 12px 12px}
+  .mCard{background:rgba(8,17,30,.72);border:1px solid rgba(255,255,255,.09);border-radius:11px;padding:12px;display:grid;gap:8px;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation;transition:border-color .15s ease,background .15s ease}
+  .mCard:active{background:rgba(47,145,255,.16);border-color:rgba(47,145,255,.45)}
+  .mCard.selected{background:rgba(47,145,255,.16);border-color:rgba(47,145,255,.55)}
+  .mCardTop{display:flex;align-items:center;justify-content:space-between;gap:8px}
+  .mCardCode{font-family:'IBM Plex Mono';font-weight:700;font-size:13px;color:#cfe3ff;display:flex;align-items:center;min-width:0}
+  .mCardName{font-size:14px;font-weight:600;color:#eef4ff;line-height:1.35;word-break:break-word}
+  .mCardGrid{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+  .mCardGrid.two{grid-template-columns:repeat(2,1fr)}
+  .mCardMetric{background:rgba(0,0,0,.22);border:1px solid rgba(255,255,255,.06);border-radius:8px;padding:7px 8px;min-width:0}
+  .mCardMetric span{display:block;font-size:10px;text-transform:uppercase;letter-spacing:.03em;color:#8fa3c2}
+  .mCardMetric b{display:block;margin-top:2px;font:700 13px 'IBM Plex Mono';color:#eef4ff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .mCardMetric small{display:block;margin-top:2px;font-size:10px;color:#94a3b8;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .mCardEmpty{padding:22px 12px;text-align:center;color:#94a3b8;font-size:13px}
+
+  /* Thumb-friendly pagination */
+  .pager{flex-wrap:wrap;justify-content:center;gap:6px;padding:12px}
+  #pageInfo{width:100%;text-align:center;font-size:12px;margin-bottom:4px}
+  .pagebtn{min-width:40px;min-height:40px;font-size:14px;font-weight:600;border-radius:9px;touch-action:manipulation}
+  .forecastFoot{padding:12px;font-size:11px;line-height:1.45}
+
+  /* Frosted iOS bottom tab bar */
+  .mobileNav{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    position:fixed;
+    left:0;right:0;bottom:0;
+    z-index:999;
+    background:rgba(9,18,31,.9);
+    backdrop-filter:blur(18px);
+    -webkit-backdrop-filter:blur(18px);
+    border-top:1px solid rgba(255,255,255,.12);
+    padding:6px 8px calc(8px + env(safe-area-inset-bottom));
+    gap:4px;
+  }
+  .mobileNavBtn{
+    position:relative;
+    appearance:none;
+    -webkit-appearance:none;
+    background:transparent;
+    border:0;
+    border-radius:10px;
+    color:#8fa3c2;
+    padding:6px 4px;
+    min-height:48px;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    gap:3px;
+    font:600 11px 'IBM Plex Sans',Arial,sans-serif;
+    cursor:pointer;
+    touch-action:manipulation;
+    -webkit-tap-highlight-color:transparent;
+  }
+  .mobileNavBtn svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+  .mobileNavBtn.active{color:#2f91ff;background:rgba(47,145,255,.12)}
+}
 </style>
-</head><body><div class="wrap">
+</head><body data-mobile-tab="overview"><div class="wrap">
 <header class="top"><div class="brand"><div class="logo"><svg viewBox="0 0 24 24"><path d="M9 3h6v2l-1 1v4.2l5.4 8.7A2 2 0 0 1 17.7 22H6.3a2 2 0 0 1-1.7-3.1L10 10.2V6L9 5V3zm2.2 8.4-4.9 8h11.4l-4.9-8-.8-.4-.8.4z"/></svg></div><div><h1>CHEMICAL DASHBOARD</h1><div class="sub">Chemical tracking · </div></div></div><div class="actions"><div class="timebox">Displayed data <b id="updatedAt">Loading</b></div><button class="uploadBtn" onclick="reloadDashboardData()" type="button">🔄 Refresh</button></div></header>
-<div class="grid"><aside class="side"><div class="kpi total"><div class="label">Total Lots</div><div class="num" id="kTotal">0</div><div class="small"><b>100%</b><span>Of total</span></div></div><div class="kpi critical"><div class="label">Critical</div><div class="num" id="kCritical">0</div><div class="small"><b id="pCritical">0%</b><span>≤ 30 days</span></div></div><div class="kpi warning"><div class="label">Warning</div><div class="num" id="kWarning">0</div><div class="small"><b id="pWarning">0%</b><span>31 - 90 days</span></div></div><div class="kpi soon"><div class="label">Soon</div><div class="num" id="kSoon">0</div><div class="small"><b id="pSoon">0%</b><span>91 - 180 days</span></div></div><div class="kpi ok"><div class="label">OK</div><div class="num" id="kOk">0</div><div class="small"><b id="pOk">0%</b><span>&gt; 180 days</span></div></div><div class="kpi expired"><div class="label">Expired Chemicals</div><div class="num" id="kExpired">0</div><div class="small"><b id="pExpired">0%</b><span>Expired</span></div></div></aside>
-<main class="main"><div class="chartgrid"><section class="card"><div class="title">Expiry Status</div><div class="chartFlex"><div class="chartArea"><canvas id="statusChart"></canvas></div><table class="statusTable"><thead><tr><th>Status</th><th class="right">Quantity</th><th class="right">Percentage</th></tr></thead><tbody id="statusRows"></tbody></table></div></section><section class="card"><div class="cardTop"><div class="title">Stock by Location (KG)</div><select id="stockDeptFilter" class="miniSelect" onchange="updateCharts()"><option value="">All Departments</option><option value="Production">Production</option><option value="WWTP">WWTP</option><option value="FT">FT</option></select></div><div class="chartArea"><canvas id="stockChart"></canvas></div><div class="note" id="stockTotal"></div></section></div><div class="twocol"><section class="card"><div class="title">Local Chemical Quantity</div><div class="chartArea"><canvas id="locCountChart"></canvas></div><div class="note">Reorder warning level: AMMONIA WATER 24% = 60 KG · PM = 100 KG</div></section><section class="card">
+<div class="grid"><aside class="side" data-mtab="overview"><div class="kpi total" onclick="applyStatusFilter('')"><div class="label">Total Lots</div><div class="num" id="kTotal">0</div><div class="small"><b>100%</b><span>Of total</span></div></div><div class="kpi critical" onclick="applyStatusFilter('critical')"><div class="label">Critical</div><div class="num" id="kCritical">0</div><div class="small"><b id="pCritical">0%</b><span>≤ 30 days</span></div></div><div class="kpi warning" onclick="applyStatusFilter('warning')"><div class="label">Warning</div><div class="num" id="kWarning">0</div><div class="small"><b id="pWarning">0%</b><span>31 - 90 days</span></div></div><div class="kpi soon" onclick="applyStatusFilter('soon')"><div class="label">Soon</div><div class="num" id="kSoon">0</div><div class="small"><b id="pSoon">0%</b><span>91 - 180 days</span></div></div><div class="kpi ok" onclick="applyStatusFilter('ok')"><div class="label">OK</div><div class="num" id="kOk">0</div><div class="small"><b id="pOk">0%</b><span>&gt; 180 days</span></div></div><div class="kpi expired" onclick="applyStatusFilter('expired')"><div class="label">Expired Chemicals</div><div class="num" id="kExpired">0</div><div class="small"><b id="pExpired">0%</b><span>Expired</span></div></div></aside>
+<main class="main"><div class="chartgrid" data-mtab="overview"><section class="card" data-mtab="overview"><div class="title">Expiry Status</div><div class="chartFlex"><div class="chartArea"><canvas id="statusChart"></canvas></div><table class="statusTable"><thead><tr><th>Status</th><th class="right">Quantity</th><th class="right">Percentage</th></tr></thead><tbody id="statusRows"></tbody></table></div></section><section class="card" data-mtab="overview"><div class="cardTop"><div class="title">Stock by Location (KG)</div><select id="stockDeptFilter" class="miniSelect" onchange="updateCharts()"><option value="">All Departments</option><option value="Production">Production</option><option value="WWTP">WWTP</option><option value="FT">FT</option></select></div><div class="chartArea"><canvas id="stockChart"></canvas></div><div class="note" id="stockTotal"></div></section></div><div class="twocol"><section class="card" data-mtab="overview"><div class="title">Local Chemical Quantity</div><div class="chartArea"><canvas id="locCountChart"></canvas></div><div class="note">Reorder warning level: AMMONIA WATER 24% = 60 KG · PM = 100 KG</div></section><section class="card" data-mtab="history">
 <div class="cardTop">
   <div class="title">Daily Quantity Change</div>
   <div style="display:flex;gap:8px">
@@ -71,7 +223,26 @@
 </div>
 <div id="dailyChangeList" class="changeList"></div>
 <div class="note" id="dailyChangeNote">Select one date. The dashboard compares it with the previous date in DATA sheet.</div>
-</section><section class="card"><div class="title">FT Quantity</div><div class="chartArea"><canvas id="daysChart"></canvas></div></section></div><section class="card" id="historySection"><div class="cardTop"><div class="title">Quantity Change Over Time &amp; Stockout Forecast</div><select id="forecastWindow" class="miniSelect" onchange="onForecastWindowChange()"><option value="0">All History</option><option value="60">Last 60 Days</option><option value="30">Last 30 Days</option></select></div><div class="historyPanel"><div class="historyInfo"><div class="muted">Click a chemical in the table below to view quantity history.</div><div class="chem" id="historyName">No chemical selected</div><div class="code" id="historyCode">—</div><div class="historyStats"><div class="historyStat">Data Points<b id="historyCount">0</b></div><div class="historyStat">Latest Quantity<b id="historyLatest">0</b></div><div class="historyStat full">Avg Usage / Month<b id="historyMonthlyAvg">—</b><span class="subStat" id="historyMonthlyMeta">Based on decreases in DATA</span></div><div class="historyStat full">Stockout Forecast (DoS)<div class="dosRow"><b id="historyDos">—</b><span id="historyDosBadge" class="forecastBadge idle">No Data</span></div><span class="subStat" id="historyDosMeta">Latest Qty / Avg Daily Decrease</span></div></div><div id="materialExtraPanel" class="materialInfo empty"><div class="materialInfoTitle">Chemical Information</div><div class="muted">Click a chemical/FT code in the table to view packaging specifications and applicable leather type.</div></div></div><div class="chartArea"><canvas id="historyChart"></canvas></div></div></section><section class="card tableCard" id="forecastSection"><div class="tableHead"><div class="title" style="margin:0"><span id="forecastTitle">Stockout Forecast (Days of Supply)</span></div><div class="filters"><input id="forecastSearch" placeholder="Search code, name..." oninput="renderForecastTable()"><select id="forecastStatusFilter" onchange="renderForecastTable()"><option value="alerts">Needs Attention (≤ 30d / Neg)</option><option value="all">All Chemicals</option><option value="critical">Reorder (≤ 14 days)</option><option value="warning">Watch (15 - 30 days)</option><option value="ok">Safe (&gt; 30 days)</option><option value="negative">Negative Stock</option><option value="idle">No Usage / Idle</option></select></div></div><div class="forecastSummary" id="forecastSummary"></div><div class="forecastTableWrap"><table class="data"><thead><tr><th class="center">STT</th><th>Item Number</th><th>Description</th><th>Department</th><th class="right">Latest Qty</th><th class="right">Avg / Day</th><th class="right">Avg / Month</th><th class="center">Days of Supply</th><th class="center">Est. Stockout Date</th><th>Forecast Status</th></tr></thead><tbody id="forecastTbody"></tbody></table></div><div class="note forecastFoot" id="forecastNote">Formula: Only daily decreases (ΔQty &lt; 0) are counted; restock days (ΔQty &gt; 0), empty holiday cells, 0-stock items, FT items, and WWTP items are excluded. Days of Supply = Latest Qty ÷ Avg Daily Usage. Click a row to inspect trajectory.</div></section><section class="card tableCard"><div class="tableHead"><div class="title" style="margin:0"><span id="listTitle">All Chemical List</span></div><div class="filters"><input id="search" placeholder="Search code, name, lot..." oninput="handleSearchInput()"><select id="statusFilter" onchange="page=1;renderTable()"><option value="">All Statuses</option><option value="expired">Expired</option><option value="critical">Critical</option><option value="warning">Warning</option><option value="soon">Soon</option><option value="ok">OK</option></select><select id="departmentFilter" onchange="page=1;renderTable()"><option value="">All Departments</option><option value="Production">Production</option><option value="WWTP">WWTP</option><option value="FT">FT</option></select><select id="locationFilter" onchange="page=1;renderTable()"><option value="">All Locations</option></select></div></div><table class="data"><thead><tr><th>STT</th><th>Item Number</th><th>Description</th><th>Lot Number</th><th>Location</th><th>Department</th><th class="right">Quantity On Hand</th><th>UM</th><th>Expiration Date</th><th class="center">Days Left</th><th>Status</th></tr></thead><tbody id="tbody"></tbody></table><div class="pager"><span id="pageInfo"></span><button class="pagebtn" onclick="prevPage()">‹</button><span id="pages"></span><button class="pagebtn" onclick="nextPage()">›</button></div></section></main></div></div>
+</section><section class="card" data-mtab="overview"><div class="title">FT Quantity</div><div class="chartArea"><canvas id="daysChart"></canvas></div></section></div><section class="card" id="historySection" data-mtab="history"><div class="cardTop"><div class="title">Quantity Change Over Time &amp; Stockout Forecast</div><select id="forecastWindow" class="miniSelect" onchange="onForecastWindowChange()"><option value="0">All History</option><option value="60">Last 60 Days</option><option value="30">Last 30 Days</option></select></div><div class="historyPanel"><div class="historyInfo"><div class="muted">Click a chemical in the table below to view quantity history.</div><div class="chem" id="historyName">No chemical selected</div><div class="code" id="historyCode">—</div><div class="historyStats"><div class="historyStat">Data Points<b id="historyCount">0</b></div><div class="historyStat">Latest Quantity<b id="historyLatest">0</b></div><div class="historyStat full">Avg Usage / Month<b id="historyMonthlyAvg">—</b><span class="subStat" id="historyMonthlyMeta">Based on decreases in DATA</span></div><div class="historyStat full">Stockout Forecast (DoS)<div class="dosRow"><b id="historyDos">—</b><span id="historyDosBadge" class="forecastBadge idle">No Data</span></div><span class="subStat" id="historyDosMeta">Latest Qty / Avg Daily Decrease</span></div></div><div id="materialExtraPanel" class="materialInfo empty"><div class="materialInfoTitle">Chemical Information</div><div class="muted">Click a chemical/FT code in the table to view packaging specifications and applicable leather type.</div></div></div><div class="chartArea"><canvas id="historyChart"></canvas></div></div></section><section class="card tableCard" id="forecastSection" data-mtab="forecast"><div class="tableHead"><div class="title" style="margin:0"><span id="forecastTitle">Stockout Forecast (Days of Supply)</span></div><div class="filters"><input id="forecastSearch" placeholder="Search code, name..." oninput="renderForecastTable()"><select id="forecastStatusFilter" onchange="renderForecastTable()"><option value="alerts">Needs Attention (≤ 30d / Neg)</option><option value="all">All Chemicals</option><option value="critical">Reorder (≤ 14 days)</option><option value="warning">Watch (15 - 30 days)</option><option value="ok">Safe (&gt; 30 days)</option><option value="negative">Negative Stock</option><option value="idle">No Usage / Idle</option></select></div></div><div class="forecastSummary" id="forecastSummary"></div><div class="forecastTableWrap"><table class="data"><thead><tr><th class="center">STT</th><th>Item Number</th><th>Description</th><th>Department</th><th class="right">Latest Qty</th><th class="right">Avg / Day</th><th class="right">Avg / Month</th><th class="center">Days of Supply</th><th class="center">Est. Stockout Date</th><th>Forecast Status</th></tr></thead><tbody id="forecastTbody"></tbody></table></div><div id="forecastMobileList" class="mobileCardList"></div><div class="note forecastFoot" id="forecastNote">Formula: Only daily decreases (ΔQty &lt; 0) are counted; restock days (ΔQty &gt; 0), empty holiday cells, 0-stock items, FT items, and WWTP items are excluded. Days of Supply = Latest Qty ÷ Avg Daily Usage. Click a row to inspect trajectory.</div></section><section class="card tableCard" id="listSection" data-mtab="list"><div class="tableHead"><div class="title" style="margin:0"><span id="listTitle">All Chemical List</span></div><div class="filters"><input id="search" placeholder="Search code, name, lot..." oninput="handleSearchInput()"><select id="statusFilter" onchange="page=1;renderTable()"><option value="">All Statuses</option><option value="expired">Expired</option><option value="critical">Critical</option><option value="warning">Warning</option><option value="soon">Soon</option><option value="ok">OK</option></select><select id="departmentFilter" onchange="page=1;renderTable()"><option value="">All Departments</option><option value="Production">Production</option><option value="WWTP">WWTP</option><option value="FT">FT</option></select><select id="locationFilter" onchange="page=1;renderTable()"><option value="">All Locations</option></select></div></div><table class="data"><thead><tr><th>STT</th><th>Item Number</th><th>Description</th><th>Lot Number</th><th>Location</th><th>Department</th><th class="right">Quantity On Hand</th><th>UM</th><th>Expiration Date</th><th class="center">Days Left</th><th>Status</th></tr></thead><tbody id="tbody"></tbody></table><div id="listMobileCards" class="mobileCardList"></div><div class="pager"><span id="pageInfo"></span><button class="pagebtn" onclick="prevPage()">‹</button><span id="pages"></span><button class="pagebtn" onclick="nextPage()">›</button></div></section></main></div></div>
+<nav class="mobileNav" aria-label="Mobile Navigation">
+  <button type="button" class="mobileNavBtn active" data-tab-btn="overview" onclick="setMobileTab('overview')">
+    <svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
+    <span>Overview</span>
+  </button>
+  <button type="button" class="mobileNavBtn" data-tab-btn="forecast" onclick="setMobileTab('forecast')">
+    <svg viewBox="0 0 24 24"><path d="M3 17l6-6 4 4 7-8"/><path d="M14 7h6v6"/></svg>
+    <span>Forecast</span>
+    <span class="mobileNavBadge" id="mobileForecastBadge">0</span>
+  </button>
+  <button type="button" class="mobileNavBtn" data-tab-btn="history" onclick="setMobileTab('history')">
+    <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+    <span>History</span>
+  </button>
+  <button type="button" class="mobileNavBtn" data-tab-btn="list" onclick="setMobileTab('list')">
+    <svg viewBox="0 0 24 24"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg>
+    <span>List</span>
+  </button>
+</nav>
 <script>
 // CLEAN VERSION: no default embedded data, no LocalStorage, no upload/delete logic.
 // Current inventory: Google Sheet tab "Inventory by LB". Expiration Date is column N (index 13), read as TEXT in exact format YYYY-MM-DD.
@@ -592,12 +763,54 @@ function renderMaterialInfo(id){
   box.innerHTML = `<div class="materialInfoTitle">Leather Information · ${esc(id || '')}</div>${info.description ? `<div class="muted"><b>${esc(info.description)}</b></div>` : ''}<div class="materialGrid">${body}</div>`;
 }
 
+
+let currentMobileTab = 'overview';
+let lastIsMobile = window.innerWidth <= 768;
+
+function isMobileViewport(){
+  return window.innerWidth <= 768;
+}
+
+function resizeAllCharts(){
+  requestAnimationFrame(() => {
+    Object.values(charts).forEach(ch => {
+      if(ch && typeof ch.resize === 'function') ch.resize();
+    });
+  });
+}
+
+function setMobileTab(tab, keepScroll){
+  currentMobileTab = tab || 'overview';
+  document.body.setAttribute('data-mobile-tab', currentMobileTab);
+  document.querySelectorAll('.mobileNavBtn[data-tab-btn]').forEach(btn => {
+    btn.classList.toggle('active', btn.dataset.tabBtn === currentMobileTab);
+  });
+  if(isMobileViewport()){
+    if(!keepScroll) window.scrollTo({top: 0, behavior: 'instant'});
+    resizeAllCharts();
+  }
+}
+
+window.addEventListener('resize', () => {
+  const nowMobile = isMobileViewport();
+  if(nowMobile !== lastIsMobile){
+    lastIsMobile = nowMobile;
+    if(rows.length) updateCharts();
+    resizeAllCharts();
+  }
+});
+
 function selectChemical(id,name){
   selectedHistoryKey = findHistoryKey({id,name});
   renderHistoryChart();
   renderMaterialInfo(id);
   renderTable();
   renderForecastTable();
+  if(isMobileViewport()){
+    setMobileTab('history', true);
+    const sec = $('historySection');
+    if(sec) sec.scrollIntoView({behavior:'smooth', block:'start'});
+  }
 }
 
 function parseHistoryDateMs(label, yearRef){
@@ -883,6 +1096,13 @@ function renderForecastTable(){
     if(counts[item.statusKey] !== undefined) counts[item.statusKey]++;
   });
 
+  const mobileBadge = $('mobileForecastBadge');
+  if(mobileBadge){
+    const alertCount = counts.critical + counts.negative;
+    mobileBadge.textContent = alertCount > 99 ? '99+' : String(alertCount);
+    mobileBadge.classList.toggle('show', alertCount > 0);
+  }
+
   if(summaryEl){
     const pills = [
       {val:'critical', label:'Reorder ≤ 14d', count:counts.critical, color:'#ff4d5f'},
@@ -920,12 +1140,17 @@ function renderForecastTable(){
   visibleForecastRows = list;
   tbody.textContent = '';
 
+  const mobileBox = $('forecastMobileList');
+  if(mobileBox) mobileBox.textContent = '';
+
   if(!list.length){
+    const msg = allItems.length ? 'No chemicals match the current forecast filter.' : 'Loading DATA history...';
     const tr = document.createElement('tr');
-    const c = td(allItems.length ? 'No chemicals match the current forecast filter.' : 'Loading DATA history...', 'center');
+    const c = td(msg, 'center');
     c.colSpan = 10;
     tr.appendChild(c);
     tbody.appendChild(tr);
+    if(mobileBox) mobileBox.innerHTML = `<div class="mCardEmpty">${esc(msg)}</div>`;
     return;
   }
 
@@ -955,10 +1180,28 @@ function renderForecastTable(){
       const picked = visibleForecastRows[Number(tr.dataset.forecastIndex)];
       if(picked){
         selectChemical(picked.id, picked.name);
-        $('historySection').scrollIntoView({behavior:'smooth', block:'start'});
+        if(!isMobileViewport()) $('historySection').scrollIntoView({behavior:'smooth', block:'start'});
       }
     });
     tbody.appendChild(tr);
+
+    if(mobileBox){
+      const card = document.createElement('div');
+      card.className = 'mCard' + (item.key === selectedHistoryKey ? ' selected' : '');
+      card.innerHTML =
+        `<div class="mCardTop">` +
+          `<div class="mCardCode">${esc(item.id)}</div>` +
+          `<span class="forecastBadge ${esc(item.statusKey)}">${esc(item.statusLabel)}</span>` +
+        `</div>` +
+        `<div class="mCardName">${esc(item.name)}</div>` +
+        `<div class="mCardGrid">` +
+          `<div class="mCardMetric"><span>Latest Qty</span><b>${esc(fmt(item.latestQty))} ${esc(item.unit)}</b><small>${esc(item.dept)}</small></div>` +
+          `<div class="mCardMetric"><span>Usage Rate</span><b>${item.dailyRate > 0 ? esc(fmt(item.dailyRate)) + '/d' : '—'}</b><small>${item.monthlyAvg > 0 ? esc(fmt(item.monthlyAvg)) + '/mo' : 'Idle'}</small></div>` +
+          `<div class="mCardMetric"><span>Days Left</span><b>${item.dos !== null ? esc(fmt(item.dos)) + ' d' : '—'}</b><small>${esc(item.stockoutDate)}</small></div>` +
+        `</div>`;
+      card.addEventListener('click', () => selectChemical(item.id, item.name));
+      mobileBox.appendChild(card);
+    }
   });
 }
 
@@ -1112,7 +1355,12 @@ function applyStatusFilter(k){
   $('statusFilter').value = k;
   page = 1;
   renderTable();
-  document.querySelector('.tableCard').scrollIntoView({behavior:'smooth',block:'start'});
+  if(isMobileViewport()){
+    setMobileTab('list');
+  }else{
+    const target = $('listSection') || document.querySelector('.tableCard');
+    if(target) target.scrollIntoView({behavior:'smooth',block:'start'});
+  }
 }
 
 
@@ -1330,8 +1578,8 @@ function updateCharts(){
     cutout:'58%',
     onClick:(e,els)=>{ if(els.length) selectFtOnChart(els[0].index); },
     plugins:{legend:{
-      position:'right',
-      labels:{color:'#dbe7fb'},
+      position: isMobileViewport() ? 'bottom' : 'right',
+      labels:{color:'#dbe7fb', boxWidth: isMobileViewport() ? 10 : 40, font:{size: isMobileViewport() ? 11 : 12}},
       onClick:(e, legendItem) => selectFtOnChart(legendItem.index)
     },tooltip:{callbacks:{label:c=>{
       const item = ftData[c.dataIndex];
@@ -1413,6 +1661,11 @@ function renderTable(){
   visibleTableRows = show;
   const tbody = $('tbody');
   tbody.textContent = '';
+  const mobileList = $('listMobileCards');
+  if(mobileList) mobileList.textContent = '';
+  if(!show.length && mobileList){
+    mobileList.innerHTML = `<div class="mCardEmpty">${rows.length ? 'No chemicals match your search/filter.' : 'Loading inventory...'}</div>`;
+  }
 
   show.forEach((x,i) => {
     const tr = document.createElement('tr');
@@ -1461,6 +1714,27 @@ function renderTable(){
     });
 
     tbody.appendChild(tr);
+
+    if(mobileList){
+      const card = document.createElement('div');
+      card.className = 'mCard' + (hk === selectedHistoryKey ? ' selected' : '');
+      const statusColor = colors[x.status] || '#eef4ff';
+      const expText = x.exp || x.rawExp || '—';
+      const daysText = (Number(x.days) >= 99999) ? '—' : (fmt(x.days) + ' d');
+      card.innerHTML =
+        `<div class="mCardTop">` +
+          `<div class="mCardCode">${esc(x.id)}${tip ? '<span class="infoMark">i</span>' : ''}</div>` +
+          `<span class="badge ${esc(x.status)}">${esc(safeText(x.status).toUpperCase())}</span>` +
+        `</div>` +
+        `<div class="mCardName">${esc(x.name)}</div>` +
+        `<div class="mCardGrid two">` +
+          `<div class="mCardMetric"><span>On Hand</span><b>${esc(fmt(x.qty))} ${esc(x.um)}</b><small>${esc(x.loc)} · ${esc(x.department || 'FT')}</small></div>` +
+          `<div class="mCardMetric"><span>Expiry / Days Left</span><b style="color:${statusColor}">${esc(daysText)}</b><small>Exp: ${esc(expText)}</small></div>` +
+        `</div>` +
+        (x.lot ? `<div class="mCardMetric"><span>Lot Number</span><b>${esc(x.lot)}</b></div>` : '');
+      card.addEventListener('click', () => selectChemical(x.id, x.name));
+      mobileList.appendChild(card);
+    }
   });
 
   $('pageInfo').textContent = `Showing ${r.length?start+1:0} - ${Math.min(start+pageSize,r.length)} / ${r.length}`;
