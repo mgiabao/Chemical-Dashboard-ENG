@@ -40,6 +40,25 @@
 
 @media(max-width:700px){.materialGrid{grid-template-columns:1fr}}
 @media(max-width:900px){.historyPanel{grid-template-columns:1fr}}
+
+/* === Stockout Forecast (Days of Supply) === */
+.historyStat .dosRow{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:4px}
+.historyStat .dosRow b{margin-top:0}
+.forecastBadge{display:inline-block;border-radius:6px;padding:4px 9px;font-weight:700;font-size:11px;letter-spacing:.02em;white-space:nowrap}
+.forecastBadge.critical{background:rgba(255,77,95,.18);color:#ff6b7a;border:1px solid rgba(255,77,95,.45)}
+.forecastBadge.warning{background:rgba(245,158,11,.18);color:#fbbf24;border:1px solid rgba(245,158,11,.45)}
+.forecastBadge.ok{background:rgba(74,222,128,.15);color:#4ade80;border:1px solid rgba(74,222,128,.4)}
+.forecastBadge.negative{background:rgba(189,92,255,.2);color:#d69eff;border:1px solid rgba(189,92,255,.45)}
+.forecastBadge.out{background:#e83f55;color:#fff;border:1px solid #ff6b7a}
+.forecastBadge.idle{background:rgba(148,163,184,.14);color:#94a3b8;border:1px solid rgba(148,163,184,.3)}
+.forecastSummary{display:flex;flex-wrap:wrap;gap:10px;padding:0 20px 14px}
+.forecastPill{display:flex;align-items:center;gap:8px;background:rgba(0,0,0,.18);border:1px solid rgba(255,255,255,.08);border-radius:8px;padding:8px 12px;font-size:12px;color:#cbd5e1;cursor:pointer}
+.forecastPill:hover{background:rgba(47,145,255,.12);border-color:rgba(47,145,255,.35)}
+.forecastPill.active{background:rgba(47,145,255,.18);border-color:rgba(47,145,255,.55);color:#fff}
+.forecastPill b{font:700 15px 'IBM Plex Mono'}
+.forecastTableWrap{max-height:340px;overflow:auto;border-top:1px solid rgba(255,255,255,.06)}
+.forecastTableWrap table.data thead th{position:sticky;top:0;background:#101d2f;z-index:2}
+.forecastFoot{padding:12px 20px;border-top:1px solid rgba(255,255,255,.06);margin-top:0}
 </style>
 </head><body><div class="wrap">
 <header class="top"><div class="brand"><div class="logo"><svg viewBox="0 0 24 24"><path d="M9 3h6v2l-1 1v4.2l5.4 8.7A2 2 0 0 1 17.7 22H6.3a2 2 0 0 1-1.7-3.1L10 10.2V6L9 5V3zm2.2 8.4-4.9 8h11.4l-4.9-8-.8-.4-.8.4z"/></svg></div><div><h1>CHEMICAL DASHBOARD</h1><div class="sub">Chemical tracking · </div></div></div><div class="actions"><div class="timebox">Displayed data <b id="updatedAt">Loading</b></div><button class="uploadBtn" onclick="reloadDashboardData()" type="button">🔄 Refresh</button></div></header>
@@ -53,7 +72,7 @@
 </div>
 <div id="dailyChangeList" class="changeList"></div>
 <div class="note" id="dailyChangeNote">Select one date. The dashboard compares it with the previous date in DATA sheet.</div>
-</section><section class="card"><div class="title">FT Quantity</div><div class="chartArea"><canvas id="daysChart"></canvas></div></section></div><section class="card" id="historySection"><div class="title">Quantity Change Over Time</div><div class="historyPanel"><div class="historyInfo"><div class="muted">Click a chemical in the table below to view quantity history.</div><div class="chem" id="historyName">No chemical selected</div><div class="code" id="historyCode">—</div><div class="historyStats"><div class="historyStat">Data Points<b id="historyCount">0</b></div><div class="historyStat">Latest Quantity<b id="historyLatest">0</b></div><div class="historyStat full">Avg Usage / Month<b id="historyMonthlyAvg">—</b><span class="subStat" id="historyMonthlyMeta">Based on decreases in DATA</span></div></div><div id="materialExtraPanel" class="materialInfo empty"><div class="materialInfoTitle">Chemical Information</div><div class="muted">Click a chemical/FT code in the table to view packaging specifications and applicable leather type.</div></div></div><div class="chartArea"><canvas id="historyChart"></canvas></div></div></section><section class="card tableCard"><div class="tableHead"><div class="title" style="margin:0"><span id="listTitle">All Chemical List</span></div><div class="filters"><input id="search" placeholder="Search code, name, lot..." oninput="handleSearchInput()"><select id="statusFilter" onchange="page=1;renderTable()"><option value="">All Statuses</option><option value="expired">Expired</option><option value="critical">Critical</option><option value="warning">Warning</option><option value="soon">Soon</option><option value="ok">OK</option></select><select id="departmentFilter" onchange="page=1;renderTable()"><option value="">All Departments</option><option value="Production">Production</option><option value="WWTP">WWTP</option><option value="FT">FT</option></select><select id="locationFilter" onchange="page=1;renderTable()"><option value="">All Locations</option></select></div></div><table class="data"><thead><tr><th>STT</th><th>Item Number</th><th>Description</th><th>Lot Number</th><th>Location</th><th>Department</th><th class="right">Quantity On Hand</th><th>UM</th><th>Expiration Date</th><th class="center">Days Left</th><th>Status</th></tr></thead><tbody id="tbody"></tbody></table><div class="pager"><span id="pageInfo"></span><button class="pagebtn" onclick="prevPage()">‹</button><span id="pages"></span><button class="pagebtn" onclick="nextPage()">›</button></div></section></main></div></div>
+</section><section class="card"><div class="title">FT Quantity</div><div class="chartArea"><canvas id="daysChart"></canvas></div></section></div><section class="card" id="historySection"><div class="cardTop"><div class="title">Quantity Change Over Time &amp; Stockout Forecast</div><select id="forecastWindow" class="miniSelect" onchange="onForecastWindowChange()"><option value="0">All History</option><option value="60">Last 60 Days</option><option value="30">Last 30 Days</option></select></div><div class="historyPanel"><div class="historyInfo"><div class="muted">Click a chemical in the table below to view quantity history.</div><div class="chem" id="historyName">No chemical selected</div><div class="code" id="historyCode">—</div><div class="historyStats"><div class="historyStat">Data Points<b id="historyCount">0</b></div><div class="historyStat">Latest Quantity<b id="historyLatest">0</b></div><div class="historyStat full">Avg Usage / Month<b id="historyMonthlyAvg">—</b><span class="subStat" id="historyMonthlyMeta">Based on decreases in DATA</span></div><div class="historyStat full">Stockout Forecast (DoS)<div class="dosRow"><b id="historyDos">—</b><span id="historyDosBadge" class="forecastBadge idle">No Data</span></div><span class="subStat" id="historyDosMeta">Latest Qty / Avg Daily Decrease</span></div></div><div id="materialExtraPanel" class="materialInfo empty"><div class="materialInfoTitle">Chemical Information</div><div class="muted">Click a chemical/FT code in the table to view packaging specifications and applicable leather type.</div></div></div><div class="chartArea"><canvas id="historyChart"></canvas></div></div></section><section class="card tableCard" id="forecastSection"><div class="tableHead"><div class="title" style="margin:0"><span id="forecastTitle">Stockout Forecast (Days of Supply)</span></div><div class="filters"><input id="forecastSearch" placeholder="Search code, name..." oninput="renderForecastTable()"><select id="forecastStatusFilter" onchange="renderForecastTable()"><option value="alerts">Needs Attention (≤ 30d / Out / Neg)</option><option value="all">All Chemicals</option><option value="critical">Reorder (≤ 14 days)</option><option value="warning">Watch (15 - 30 days)</option><option value="ok">Safe (&gt; 30 days)</option><option value="issue">Negative / Out of Stock</option><option value="idle">No Usage / Idle</option></select><select id="forecastDeptFilter" onchange="renderForecastTable()"><option value="">All Departments</option><option value="Production">Production</option><option value="WWTP">WWTP</option><option value="FT">FT</option></select></div></div><div class="forecastSummary" id="forecastSummary"></div><div class="forecastTableWrap"><table class="data"><thead><tr><th class="center">STT</th><th>Item Number</th><th>Description</th><th>Department</th><th class="right">Latest Qty</th><th class="right">Avg / Day</th><th class="right">Avg / Month</th><th class="center">Days of Supply</th><th class="center">Est. Stockout Date</th><th>Forecast Status</th></tr></thead><tbody id="forecastTbody"></tbody></table></div><div class="note forecastFoot" id="forecastNote">Formula: Only daily decreases (ΔQty &lt; 0) are counted; restock days (ΔQty &gt; 0) and empty holiday cells are excluded. Days of Supply = Latest Qty ÷ Avg Daily Usage. Click a row to inspect trajectory.</div></section><section class="card tableCard"><div class="tableHead"><div class="title" style="margin:0"><span id="listTitle">All Chemical List</span></div><div class="filters"><input id="search" placeholder="Search code, name, lot..." oninput="handleSearchInput()"><select id="statusFilter" onchange="page=1;renderTable()"><option value="">All Statuses</option><option value="expired">Expired</option><option value="critical">Critical</option><option value="warning">Warning</option><option value="soon">Soon</option><option value="ok">OK</option></select><select id="departmentFilter" onchange="page=1;renderTable()"><option value="">All Departments</option><option value="Production">Production</option><option value="WWTP">WWTP</option><option value="FT">FT</option></select><select id="locationFilter" onchange="page=1;renderTable()"><option value="">All Locations</option></select></div></div><table class="data"><thead><tr><th>STT</th><th>Item Number</th><th>Description</th><th>Lot Number</th><th>Location</th><th>Department</th><th class="right">Quantity On Hand</th><th>UM</th><th>Expiration Date</th><th class="center">Days Left</th><th>Status</th></tr></thead><tbody id="tbody"></tbody></table><div class="pager"><span id="pageInfo"></span><button class="pagebtn" onclick="prevPage()">‹</button><span id="pages"></span><button class="pagebtn" onclick="nextPage()">›</button></div></section></main></div></div>
 <script>
 // CLEAN VERSION: no default embedded data, no LocalStorage, no upload/delete logic.
 // Current inventory: Google Sheet tab "Inventory by LB". Expiration Date is column N (index 13), read as TEXT in exact format YYYY-MM-DD.
@@ -579,6 +598,7 @@ function selectChemical(id,name){
   renderHistoryChart();
   renderMaterialInfo(id);
   renderTable();
+  renderForecastTable();
 }
 
 function parseHistoryDateMs(label, yearRef){
@@ -665,6 +685,282 @@ function calcMonthlyUsage(ser){
   };
 }
 
+let visibleForecastRows = [];
+const FORECAST_CRITICAL_DAYS = 14;
+const FORECAST_WARNING_DAYS = 30;
+const FORECAST_MAX_PROJ_DAYS = 45;
+
+function getForecastWindowDays(){
+  const el = $('forecastWindow');
+  return el ? Number(el.value || 0) : 0;
+}
+
+function formatUtcIso(ms){
+  const d = new Date(ms);
+  return isoDate(d.getUTCFullYear(), d.getUTCMonth() + 1, d.getUTCDate());
+}
+
+function formatShortDate(ms){
+  const d = new Date(ms);
+  return `${d.getUTCDate()}/${d.getUTCMonth() + 1}/${String(d.getUTCFullYear()).slice(-2)}`;
+}
+
+function resolveSeriesWithDates(ser){
+  if(!Array.isArray(ser) || !ser.length) return [];
+  let currentYear = new Date().getFullYear();
+  let prevMs = null;
+
+  // First pass: parse raw timestamps
+  const parsed = ser.map(p => {
+    const lbl = String(p.date ?? '').trim();
+    const hasYear = /\d{4}|^\d{1,2}[\/\.\-]\d{1,2}[\/\.\-]\d{2}$|^\d{1,2}[-\s][A-Za-z]{3,}[-\s]\d{2}$/.test(lbl);
+    let ms = parseHistoryDateMs(lbl, currentYear);
+    if(ms !== null && !hasYear && prevMs !== null && ms < prevMs){
+      currentYear += 1;
+      ms = parseHistoryDateMs(lbl, currentYear);
+    }
+    if(ms !== null) prevMs = ms;
+    return {date: p.date, qty: Number(p.qty), ms};
+  });
+
+  // Guard against isolated typo years (e.g. 4/4/27 or 6/4/62 sitting between 3/4/26 and 7/4/26)
+  for(let i = 1; i < parsed.length - 1; i++){
+    const a = parsed[i - 1].ms, b = parsed[i].ms, c = parsed[i + 1].ms;
+    if(a !== null && b !== null && c !== null && c >= a && (b > c + 60 * 86400000 || b < a - 60 * 86400000)){
+      const da = new Date(a), db = new Date(b);
+      const fixed = Date.UTC(da.getUTCFullYear(), db.getUTCMonth(), db.getUTCDate());
+      if(fixed >= a && fixed <= c) parsed[i].ms = fixed;
+    }
+  }
+  return parsed;
+}
+
+function calcStockForecast(ser, windowDays){
+  const valid = (Array.isArray(ser) ? ser : []).filter(p => Number.isFinite(Number(p.qty)));
+  if(!valid.length) return null;
+
+  const full = resolveSeriesWithDates(valid);
+  const lastPoint = full[full.length - 1];
+  const latestQty = Number(lastPoint.qty);
+  const lastMs = lastPoint.ms;
+
+  let work = full;
+  if(windowDays > 0 && lastMs !== null){
+    const cutoff = lastMs - windowDays * 86400000;
+    const sliced = full.filter(p => p.ms !== null && p.ms >= cutoff);
+    if(sliced.length >= 2) work = sliced;
+  }
+
+  let totalUsed = 0;
+  let decreaseDays = 0;
+  let restockDays = 0;
+  for(let i = 1; i < work.length; i++){
+    const diff = work[i].qty - work[i - 1].qty;
+    if(diff < 0){
+      totalUsed += Math.abs(diff);
+      decreaseDays++;
+    }else if(diff > 0){
+      restockDays++;
+    }
+  }
+
+  const validMs = work.map(p => p.ms).filter(m => m !== null);
+  let spanDays = 0;
+  let estimated = false;
+  if(validMs.length >= 2){
+    const minMs = validMs[0];
+    const maxMs = validMs[validMs.length - 1];
+    if(maxMs > minMs) spanDays = Math.round((maxMs - minMs) / 86400000);
+  }
+  if(spanDays <= 0 && work.length >= 2){
+    spanDays = work.length - 1;
+    estimated = true;
+  }
+
+  const dailyRate = spanDays > 0 ? totalUsed / spanDays : 0;
+  const monthlyAvg = dailyRate * 30;
+
+  let statusKey = 'idle';
+  let statusLabel = 'No Usage';
+  let dos = null;
+  let stockoutDate = '—';
+  const projection = [];
+
+  if(latestQty < 0){
+    statusKey = 'negative';
+    statusLabel = 'Negative Stock';
+  }else if(latestQty === 0){
+    statusKey = 'out';
+    statusLabel = 'Out of Stock';
+    dos = 0;
+    stockoutDate = lastMs !== null ? formatUtcIso(lastMs) : String(lastPoint.date || '—');
+  }else if(dailyRate > 0){
+    dos = latestQty / dailyRate;
+    const baseMs = lastMs !== null ? lastMs : Date.UTC(today().getFullYear(), today().getMonth(), today().getDate());
+    stockoutDate = formatUtcIso(baseMs + Math.round(dos) * 86400000);
+
+    if(dos <= FORECAST_CRITICAL_DAYS){
+      statusKey = 'critical';
+      statusLabel = `Reorder (≤ ${FORECAST_CRITICAL_DAYS}d)`;
+    }else if(dos <= FORECAST_WARNING_DAYS){
+      statusKey = 'warning';
+      statusLabel = `Watch (≤ ${FORECAST_WARNING_DAYS}d)`;
+    }else{
+      statusKey = 'ok';
+      statusLabel = `Safe (> ${FORECAST_WARNING_DAYS}d)`;
+    }
+
+    const projDays = Math.min(Math.max(1, Math.ceil(dos)), FORECAST_MAX_PROJ_DAYS);
+    for(let d = 1; d <= projDays; d++){
+      const qtyProj = Math.max(0, Number((latestQty - dailyRate * d).toFixed(2)));
+      projection.push({
+        label: formatShortDate(baseMs + d * 86400000),
+        qty: qtyProj
+      });
+    }
+  }
+
+  return {
+    latestQty: Number(latestQty.toFixed(3)),
+    latestDate: lastPoint.date,
+    totalUsed: Number(totalUsed.toFixed(3)),
+    decreaseDays,
+    restockDays,
+    spanDays,
+    estimated,
+    dailyRate: Number(dailyRate.toFixed(2)),
+    monthlyAvg: Number(monthlyAvg.toFixed(2)),
+    dos: dos === null ? null : Number(dos.toFixed(1)),
+    stockoutDate,
+    statusKey,
+    statusLabel,
+    projection
+  };
+}
+
+function onForecastWindowChange(){
+  renderHistoryChart();
+  renderForecastTable();
+}
+
+function setForecastStatusFilter(val){
+  const sel = $('forecastStatusFilter');
+  if(!sel) return;
+  sel.value = val;
+  renderForecastTable();
+}
+
+function renderForecastTable(){
+  const tbody = $('forecastTbody');
+  const summaryEl = $('forecastSummary');
+  if(!tbody) return;
+
+  const windowDays = getForecastWindowDays();
+  const statusFilter = $('forecastStatusFilter') ? $('forecastStatusFilter').value : 'alerts';
+  const deptFilter = $('forecastDeptFilter') ? $('forecastDeptFilter').value : '';
+  const q = $('forecastSearch') ? safeText($('forecastSearch').value).trim().toLowerCase() : '';
+
+  const allItems = Object.entries(qtyHistory).map(([key, h]) => {
+    const fc = calcStockForecast(h.series, windowDays);
+    if(!fc) return null;
+    const dept = departmentForId(h.id);
+    return {
+      key,
+      id: h.id,
+      name: h.name,
+      dept,
+      unit: h.type || 'KG',
+      ...fc
+    };
+  }).filter(Boolean);
+
+  const counts = {issue: 0, critical: 0, warning: 0, ok: 0, idle: 0};
+  allItems.forEach(item => {
+    if(item.statusKey === 'negative' || item.statusKey === 'out') counts.issue++;
+    else if(counts[item.statusKey] !== undefined) counts[item.statusKey]++;
+  });
+
+  if(summaryEl){
+    const pills = [
+      {val:'critical', label:'Reorder ≤ 14d', count:counts.critical, color:'#ff4d5f'},
+      {val:'warning', label:'Watch 15-30d', count:counts.warning, color:'#f59e0b'},
+      {val:'issue', label:'Negative / Out', count:counts.issue, color:'#bd5cff'},
+      {val:'ok', label:'Safe > 30d', count:counts.ok, color:'#4ade80'},
+      {val:'all', label:'All Tracked', count:allItems.length, color:'#2f91ff'}
+    ];
+    summaryEl.innerHTML = pills.map(p =>
+      `<button type="button" class="forecastPill ${statusFilter===p.val?'active':''}" onclick="setForecastStatusFilter('${p.val}')">` +
+      `<span class="dot" style="background:${p.color};margin-right:0"></span>` +
+      `<span>${p.label}</span><b>${p.count}</b></button>`
+    ).join('');
+  }
+
+  const orderRank = {negative: 0, out: 1, critical: 2, warning: 3, ok: 4, idle: 5};
+  const list = allItems.filter(item => {
+    if(deptFilter && item.dept !== deptFilter) return false;
+    if(q && !(item.id.toLowerCase().includes(q) || item.name.toLowerCase().includes(q) || item.dept.toLowerCase().includes(q))) return false;
+    if(statusFilter === 'all') return true;
+    if(statusFilter === 'alerts') return ['negative','out','critical','warning'].includes(item.statusKey);
+    if(statusFilter === 'issue') return ['negative','out'].includes(item.statusKey);
+    return item.statusKey === statusFilter;
+  }).sort((a, b) => {
+    const rDiff = orderRank[a.statusKey] - orderRank[b.statusKey];
+    if(rDiff !== 0) return rDiff;
+    if(a.dos !== null && b.dos !== null) return a.dos - b.dos;
+    return a.latestQty - b.latestQty;
+  });
+
+  const titleEl = $('forecastTitle');
+  if(titleEl){
+    const winTxt = windowDays > 0 ? `Last ${windowDays}d` : 'All History';
+    titleEl.textContent = `Stockout Forecast (Days of Supply · ${winTxt}) — ${list.length} items`;
+  }
+
+  visibleForecastRows = list;
+  tbody.textContent = '';
+
+  if(!list.length){
+    const tr = document.createElement('tr');
+    const c = td(allItems.length ? 'No chemicals match the current forecast filter.' : 'Loading DATA history...', 'center');
+    c.colSpan = 10;
+    tr.appendChild(c);
+    tbody.appendChild(tr);
+    return;
+  }
+
+  list.forEach((item, idx) => {
+    const tr = document.createElement('tr');
+    if(item.key === selectedHistoryKey) tr.classList.add('selected');
+    tr.dataset.forecastIndex = String(idx);
+
+    tr.appendChild(td(idx + 1, 'center'));
+    tr.appendChild(td(item.id));
+    tr.appendChild(td(item.name));
+    tr.appendChild(td(item.dept));
+    tr.appendChild(td(fmt(item.latestQty) + ' ' + item.unit, 'right'));
+    tr.appendChild(td(item.dailyRate > 0 ? fmt(item.dailyRate) + ' ' + item.unit : '—', 'right'));
+    tr.appendChild(td(item.monthlyAvg > 0 ? fmt(item.monthlyAvg) + ' ' + item.unit : '—', 'right'));
+    tr.appendChild(td(item.dos !== null ? fmt(item.dos) + ' d' : '—', 'center'));
+    tr.appendChild(td(item.stockoutDate, 'center'));
+
+    const stCell = document.createElement('td');
+    const badge = document.createElement('span');
+    badge.className = 'forecastBadge ' + item.statusKey;
+    badge.textContent = item.statusLabel;
+    stCell.appendChild(badge);
+    tr.appendChild(stCell);
+
+    tr.addEventListener('click', () => {
+      const picked = visibleForecastRows[Number(tr.dataset.forecastIndex)];
+      if(picked){
+        selectChemical(picked.id, picked.name);
+        $('historySection').scrollIntoView({behavior:'smooth', block:'start'});
+      }
+    });
+    tbody.appendChild(tr);
+  });
+}
+
 function renderHistoryChart(){
   let key = selectedHistoryKey;
   if(!key){
@@ -679,34 +975,93 @@ function renderHistoryChart(){
   $('historyCode').textContent = h ? `${h.id}${h.dept?' · '+h.dept:''}${h.type?' · '+h.type:''}` : '—';
   $('historyCount').textContent = ser.length;
   $('historyLatest').textContent = ser.length ? fmt(ser[ser.length-1].qty) : '0';
-  const usage = calcMonthlyUsage(ser);
+
+  const windowDays = getForecastWindowDays();
+  const fc = calcStockForecast(ser, windowDays);
+  const usage = fc || calcMonthlyUsage(ser);
   const unitLabel = (h && h.type) ? h.type : 'KG';
+
   if($('historyMonthlyAvg')){
-    $('historyMonthlyAvg').textContent = usage ? (fmt(usage.monthlyAvg) + ' ' + unitLabel) : '—';
+    $('historyMonthlyAvg').textContent = (usage && usage.spanDays > 0) ? (fmt(usage.monthlyAvg) + ' ' + unitLabel) : '—';
   }
   if($('historyMonthlyMeta')){
-    $('historyMonthlyMeta').textContent = usage
+    $('historyMonthlyMeta').textContent = (usage && usage.spanDays > 0)
       ? `Total decrease: ${fmt(usage.totalUsed)} ${unitLabel} / ${usage.spanDays} days${usage.estimated ? ' (est.)' : ''}`
       : 'Not enough DATA history';
   }
+
+  if($('historyDos') && $('historyDosBadge') && $('historyDosMeta')){
+    if(!fc){
+      $('historyDos').textContent = '—';
+      $('historyDosBadge').className = 'forecastBadge idle';
+      $('historyDosBadge').textContent = 'No Data';
+      $('historyDosMeta').textContent = 'Not enough DATA history';
+    }else{
+      $('historyDos').textContent = fc.dos !== null ? `${fmt(fc.dos)} days` : '—';
+      $('historyDosBadge').className = 'forecastBadge ' + fc.statusKey;
+      $('historyDosBadge').textContent = fc.statusLabel;
+      if(fc.statusKey === 'negative'){
+        $('historyDosMeta').textContent = 'Stock is negative — check inventory records';
+      }else if(fc.statusKey === 'out'){
+        $('historyDosMeta').textContent = 'Current stock is 0 — needs replenishment';
+      }else if(fc.statusKey === 'idle'){
+        $('historyDosMeta').textContent = `No decrease recorded in ${fc.spanDays || 0} days`;
+      }else{
+        $('historyDosMeta').textContent = `Rate: ${fmt(fc.dailyRate)} ${unitLabel}/day · Est. empty: ${fc.stockoutDate}`;
+      }
+    }
+  }
+
+  const proj = (fc && fc.projection && fc.projection.length) ? fc.projection : [];
+  const chartLabels = ser.map(p => p.date).concat(proj.map(p => p.label));
+  const actualData = ser.map(p => Number(p.qty) || 0).concat(proj.map(() => null));
+  const datasets = [{
+    label: h ? `${h.id} - ${h.name}` : 'Quantity',
+    data: actualData,
+    borderColor:'#2f91ff',
+    backgroundColor:'rgba(47,145,255,.16)',
+    fill:true,
+    tension:.25,
+    pointRadius:2,
+    pointHoverRadius:5,
+    borderWidth:2
+  }];
+
+  if(proj.length && ser.length){
+    const forecastColor = fc.statusKey === 'critical' ? '#ff4d5f' : (fc.statusKey === 'warning' ? '#f59e0b' : '#4ade80');
+    const forecastData = new Array(Math.max(0, ser.length - 1)).fill(null)
+      .concat([Number(ser[ser.length - 1].qty) || 0])
+      .concat(proj.map(p => p.qty));
+    datasets.push({
+      label: `Forecast (${fmt(fc.dailyRate)} ${unitLabel}/day)`,
+      data: forecastData,
+      borderColor: forecastColor,
+      backgroundColor: 'transparent',
+      borderDash: [6, 5],
+      fill: false,
+      tension: 0,
+      pointRadius: 0,
+      pointHoverRadius: 4,
+      borderWidth: 2
+    });
+  }
+
   makeChart('historyChart','line',{
-    labels: ser.map(p=>p.date),
-    datasets: [{
-      label: h ? `${h.id} - ${h.name}` : 'Quantity',
-      data: ser.map(p=>Number(p.qty)||0),
-      borderColor:'#2f91ff',
-      backgroundColor:'rgba(47,145,255,.16)',
-      fill:true,
-      tension:.25,
-      pointRadius:2,
-      pointHoverRadius:5,
-      borderWidth:2
-    }]
+    labels: chartLabels,
+    datasets
   },{
     responsive:true,
     maintainAspectRatio:false,
     interaction:{mode:'index',intersect:false},
-    plugins:{legend:{labels:{color:'#dbe7fb'}},tooltip:{callbacks:{label:c=>' Quantity: '+fmt(c.raw)}}},
+    plugins:{
+      legend:{labels:{color:'#dbe7fb'}},
+      tooltip:{
+        filter: item => item.raw !== null && item.raw !== undefined,
+        callbacks:{
+          label: c => (c.datasetIndex === 1 ? ' Forecast: ' : ' Quantity: ') + fmt(c.raw) + ' ' + unitLabel
+        }
+      }
+    },
     scales:{
       x:{ticks:{color:'#94a3b8',maxTicksLimit:12},grid:{color:'rgba(255,255,255,.05)'}},
       y:{ticks:{color:'#c9d4e6',callback:v=>fmt(v)},grid:{color:'rgba(255,255,255,.08)'}}
@@ -1100,7 +1455,7 @@ function renderTable(){
 }
 function prevPage(){ if(page > 1){ page--; renderTable(); } }
 function nextPage(){ const p = Math.ceil(filtered().length/pageSize); if(page < p){ page++; renderTable(); } }
-function refresh(){ updateKPIs(); updateCharts(); updateLocationFilterOptions(); initDailyChangeSelectors(); renderDailyChangeChart(); renderHistoryChart(); page=1; renderTable(); }
+function refresh(){ updateKPIs(); updateCharts(); updateLocationFilterOptions(); initDailyChangeSelectors(); renderDailyChangeChart(); renderHistoryChart(); renderForecastTable(); page=1; renderTable(); }
 
 // Initial empty render, then load from Google Sheet.
 renderMaterialInfo('');
